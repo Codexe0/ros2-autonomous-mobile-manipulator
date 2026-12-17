@@ -51,6 +51,34 @@ ros2 pkg prefix stet_bot
 
 The last command should print the path to `install/stet_bot` inside this repository. Rebuild and source the workspace again after editing the package.
 
+### Demonstrate mapping and delivery in RViz
+
+Use one terminal in the repository root. After building, choose one of the commands below. In a new terminal, source `/opt/ros/jazzy/setup.bash` and then `install/setup.bash` first.
+
+**Live LiDAR mapping**
+
+```bash
+ros2 launch stet_bot demo.launch.py mode:=slam
+```
+
+Gazebo starts the robot. Once sensors, odometry and controllers are ready, the supervisor configures and activates SLAM Toolbox using `online_async_launch.py` and simulation time. It waits for a map and the transform from map to robot before starting Nav2 and RViz. SLAM Toolbox owns the map and the transform from map to odom. The mapping scan excludes returns from the camera mast. Collision monitoring and Nav2 still receive the original LiDAR scan.
+
+Watch the robot drive one metre along the open aisle. The map updates as new scans arrive. The robot then stops and the map stays live. This short run demonstrates mapping without exploring the whole room or replacing the saved map. Low tables can fall below the laser plane. Keep the automatic route for the classroom demonstration.
+
+Press **Ctrl+C once** and wait for the terminal prompt before switching modes.
+
+**Saved-map parcel delivery**
+
+```bash
+ros2 launch stet_bot demo.launch.py mode:=navigation
+```
+
+The map server loads `config/room.yaml` and AMCL provides the transform from map to odom. The Nav2 planner and controller start only after that transform is available. The launcher waits for Nav2, collision monitoring and RViz before starting the original delivery mission. The robot detects, picks up and delivers the parcel, verifies placement and returns home. The launcher shuts down automatically when the mission ends.
+
+If the Gazebo clock stays at zero for 45 seconds, the launcher stops the simulator and retries once. Let the same terminal finish starting up. Pressing Ctrl+C during a MoveIt arm trajectory requests cancellation before the simulator stops.
+
+In both modes, RViz shows the robot on the occupancy map. Red points are LiDAR returns, orange is the Nav2 plan and blue is the actual path estimated from TF. The paths can overlap. Keep both windows open during the run. Add `gui:=false` to either command to hide the Gazebo window while keeping RViz visible.
+
 ## 4. Start the autonomous mission
 
 Make sure no earlier Gazebo, Nav2, mission or keyboard-control process is running. Start the combined launcher once.

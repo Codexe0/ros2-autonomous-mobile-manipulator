@@ -20,6 +20,8 @@ from moveit_msgs.msg import CollisionObject, Constraints, JointConstraint, MoveI
 from nav2_msgs.msg import CollisionMonitorState
 from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
 from rclpy.action import ActionClient
+from rclpy.signals import SignalHandlerOptions
+from rclpy.executors import ExternalShutdownException
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import CameraInfo, Image, JointState, LaserScan
 from shape_msgs.msg import SolidPrimitive
@@ -212,7 +214,12 @@ class Courier(BasicNavigator):
         if not handle or not handle.accepted:
             raise RuntimeError('MoveIt goal was not accepted')
         result = handle.get_result_async()
-        rclpy.spin_until_future_complete(self, result, timeout_sec=80)
+        try:
+            rclpy.spin_until_future_complete(self, result, timeout_sec=80)
+        except KeyboardInterrupt:
+            cancel = handle.cancel_goal_async()
+            rclpy.spin_until_future_complete(self, cancel, timeout_sec=2)
+            raise
         if not result.done():
             handle.cancel_goal_async()
             raise RuntimeError('Arm execution timed out')
@@ -414,13 +421,16 @@ class Courier(BasicNavigator):
 
 
 def main():
-    rclpy.init()
+    # Keep the context alive during Ctrl+C so MoveIt can acknowledge cancellation.
+    rclpy.init(signal_handler_options=SignalHandlerOptions.SIGTERM)
     robot = Courier()
     try:
         robot.run()
+    except (KeyboardInterrupt, ExternalShutdownException):
+        print('Mission interrupted', flush=True)
     finally:
         robot.destroy_node()
-        rclpy.shutdown()
+        rclpy.try_shutdown()
 
 
 if __name__ == '__main__':

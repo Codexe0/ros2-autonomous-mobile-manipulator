@@ -5,7 +5,8 @@ from tempfile import TemporaryDirectory
 import yaml
 from ament_index_python.packages import get_package_share_directory as share
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction
+from launch.substitutions import LaunchConfiguration
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 
 
@@ -55,15 +56,28 @@ def configure(params):
     return params
 
 
-def generate_launch_description():
+def launch_navigation(context):
     nav = Path(share('nav2_bringup'))
     params = configure(yaml.safe_load((nav / 'params/nav2_params.yaml').read_text()))
     tmp = TemporaryDirectory(prefix='courier_nav2_')
     atexit.register(tmp.cleanup)
     path = Path(tmp.name) / 'params.yaml'
     path.write_text(yaml.safe_dump(params, sort_keys=False))
-    return LaunchDescription([IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(str(nav / 'launch/bringup_launch.py')),
-        launch_arguments={'map': str(Path(share('stet_bot')) / 'config/room.yaml'),
-                          'use_sim_time': 'true', 'params_file': str(path),
-                          'autostart': 'true', 'use_composition': 'False'}.items())])
+    args = {'use_sim_time': 'true', 'params_file': str(path),
+            'autostart': 'true', 'use_composition': 'False'}
+    # Keep standalone bringup available. The demo starts each stage separately.
+    stage = LaunchConfiguration('stage').perform(context)
+    entry = {'all': 'bringup_launch.py', 'localization': 'localization_launch.py',
+             'servers': 'navigation_launch.py'}[stage]
+    if stage != 'servers':
+        args['map'] = str(Path(share('stet_bot')) / 'config/room.yaml')
+    return [IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(str(nav / 'launch' / entry)),
+        launch_arguments=args.items())]
+
+
+def generate_launch_description():
+    return LaunchDescription([
+        DeclareLaunchArgument('stage', default_value='all', choices=['all', 'localization', 'servers']),
+        OpaqueFunction(function=launch_navigation)
+    ])

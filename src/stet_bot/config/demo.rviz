@@ -1,0 +1,68 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Global Options:
+    Fixed Frame: map
+    Background Color: 36; 44; 54
+    Frame Rate: 12
+  Displays:
+    - Class: rviz_default_plugins/Map
+      Name: Occupancy map
+      Enabled: true
+      Alpha: 0.85
+      Topic:
+        Value: /map
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/RobotModel
+      Name: Courier
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/LaserScan
+      Name: LiDAR
+      Enabled: true
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+      Size (Pixels): 2
+      Style: Points
+      Color Transformer: FlatColor
+      Color: 240; 65; 65
+    - Class: rviz_default_plugins/Path
+      Name: Nav2 plan
+      Enabled: true
+      Topic:
+        Value: /plan
+      Color: 245; 120; 0
+      Line Style: Billboards
+      Line Width: 0.045
+      Offset: {X: 0, Y: 0, Z: 0.02}
+    - Class: rviz_default_plugins/Path
+      Name: Travelled path
+      Enabled: true
+      Topic:
+        Value: /travelled_path
+      Color: 0; 130; 210
+      Line Style: Billboards
+      Line Width: 0.035
+      Offset: {X: 0, Y: 0, Z: 0.03}
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/SetGoal
+      Topic:
+        Value: /goal_pose
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Target Frame: map
+      Scale: 78
+      X: 0
+      Y: 0
+Window Geometry:
+  Height: 740
+  Width: 1000
