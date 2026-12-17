@@ -155,3 +155,40 @@ The last command streams the robot pose. Press Ctrl+C in the inspection terminal
 | [Navigation launcher](src/stet_bot/launch/navigation.launch.py) | AMCL, path following, costmaps and collision monitoring |
 | [Wall estimator](src/stet_bot/scripts/wall_pose.py) | Position correction using laser scans and IMU heading |
 | [Mission program](src/stet_bot/scripts/mission.py) | Detection, navigation goals, arm movements, gripper control and completion checks |
+
+## Team Members and Responsibilities
+
+### Prasad – Project Overview and Mechanical Design
+
+- Project overview and objectives
+- Mechanical design and two-level chassis
+- Chassis dimensions and components
+- Differential-drive mechanism
+- ROS 2, Gazebo, URDF, Xacro and SDF fundamentals
+
+### Dhruv – ROS 2 Architecture and Autonomous Navigation
+
+- ROS 2 nodes, topics, services and actions
+- TF coordinate frames
+- SLAM, AMCL and EKF
+- Sensor fusion and LiDAR
+- Nav2 and collision monitoring
+- Navigation problems and solutions
+
+### Piyush – Camera, Object Detection and Robotic Arm
+
+- RGB-D camera operation
+- Red parcel detection
+- Depth estimation and 3D coordinates
+- Arm degrees of freedom
+- Inverse kinematics
+- MoveIt 2 and ros2_control
+
+### Anwar – Gripper, Testing and Results
+
+- Gripper operation and pickup verification
+- Parcel placement verification
+- Placement accuracy calculation
+- Testing results and reliability
+- Real-world hardware limitations
+- IoT integration and OctoMap warning
