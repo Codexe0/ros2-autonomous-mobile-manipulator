@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.8)
+project(stet_bot)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY config launch worlds urdf DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/mission.py DESTINATION lib/${PROJECT_NAME} RENAME mission)
+install(PROGRAMS scripts/supervise.py DESTINATION lib/${PROJECT_NAME} RENAME supervise)
+install(PROGRAMS scripts/wall_pose.py DESTINATION lib/${PROJECT_NAME} RENAME wall_pose)
+ament_package()

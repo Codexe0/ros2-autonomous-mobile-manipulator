@@ -1,0 +1,15 @@
+<robot name="courier"><group name="arm"><joint name="turret"/><joint name="shoulder"/><joint name="elbow"/><joint name="wrist"/></group><group name="hand"><joint name="left_slide"/><joint name="right_slide"/></group>
+<disable_collisions link1="column" link2="base_link" reason="Adjacent"/>
+<disable_collisions link1="upper_arm" link2="column" reason="Adjacent"/>
+<disable_collisions link1="forearm" link2="upper_arm" reason="Adjacent"/>
+<disable_collisions link1="palm" link2="forearm" reason="Adjacent"/>
+<disable_collisions link1="palm" link2="left_slide_pad" reason="Adjacent"/>
+<disable_collisions link1="palm" link2="right_slide_pad" reason="Adjacent"/>
+<disable_collisions link1="front_left" link2="base_link" reason="Adjacent"/>
+<disable_collisions link1="front_right" link2="base_link" reason="Adjacent"/>
+<disable_collisions link1="rear_left" link2="base_link" reason="Adjacent"/>
+<disable_collisions link1="rear_right" link2="base_link" reason="Adjacent"/>
+<disable_collisions link1="imu" link2="base_link" reason="Adjacent"/>
+<disable_collisions link1="camera" link2="base_link" reason="Adjacent"/>
+<disable_collisions link1="lidar" link2="base_link" reason="Adjacent"/>
+<disable_collisions link1="base_link" link2="laser_post" reason="Adjacent"/><disable_collisions link1="base_link" link2="camera_post" reason="Adjacent"/><disable_collisions link1="lidar" link2="laser_post" reason="Adjacent"/><disable_collisions link1="camera" link2="camera_post" reason="Adjacent"/></robot>
